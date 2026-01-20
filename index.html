@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>NINJA | Hyperlink</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#111,#000 70%);
+  font-family:Arial,sans-serif;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:90%;
+  max-width:420px;
+  background:rgba(20,20,20,.9);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 0 40px rgba(0,0,0,.9);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+.avatar{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  margin:0 auto 10px;
+  background:url("https://tse3.mm.bing.net/th/id/OIP.pCzK6EhgEl4OAAkzFlbUkQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3") center/cover no-repeat;
+  border:2px solid #333;
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,255,255,.2)}
+  70%{box-shadow:0 0 0 15px rgba(255,255,255,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}
+}
+
+h1{
+  text-align:center;
+  margin:10px 0 5px;
+  font-size:30px;
+  letter-spacing:2px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 5px #fff}
+  to{text-shadow:0 0 15px #00e676}
+}
+
+.subtitle{
+  text-align:center;
+  opacity:.7;
+  margin-bottom:20px;
+}
+
+.option{
+  background:#1a1a1a;
+  border:1px solid #333;
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.dot{width:10px;height:10px;border-radius:50%}
+.red{background:#ff4d4d}
+.green{background:#00e676}
+.blue{background:#4d79ff}
+
+.check{
+  color:#00e676;
+  font-weight:bold;
+  display:none;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  margin-top:10px;
+}
+
+button{
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:#fff;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+  <div class="avatar"></div>
+  <h1>NINJA</h1>
+  <div class="subtitle">Hyperlink oficial ⚔️</div>
+
+  <div class="option">
+    <span><span class="dot red"></span> Private Server</span>
+  </div>
+
+  <div class="option">
+    <span><span class="dot green"></span> Group / Community</span>
+  </div>
+
+  <div class="option">
+    <span><span class="dot blue"></span> Profile</span>
+    <span class="check" id="check">✔</span>
+  </div>
+
+  <input id="link" placeholder="Pegá tu link de Roblox">
+<button onclick="detectar()">Detectar link</button>
+<button onclick="acortar()">Generate Link with is.gd</button>
+<p id="resultado" style="margin-top:10px;font-size:14px;"></p>
+
+
+<script>
+function detectar(){
+async function acortar(){
+  let link = document.getElementById("link").value;
+
+  if(!link){
+    alert("Pegá un link primero");
+    return;
+  }
+
+  let api = "https://is.gd/create.php?format=simple&url=" + encodeURIComponent(link);
+
+  let res = await fetch(api);
+  let corto = await res.text();
+
+  document.getElementById("resultado").innerHTML = `
+    ✅ Link corto:<br>
+    <a href="${corto}" target="_blank" style="color:#00e676">${corto}</a>
+  `;
+}
+
+  let l=document.getElementById("link").value;
+  document.getElementById("check").style.display="none";
+
+  if(l.includes("/users/")){
+    document.getElementById("check").style.display="inline";
+  }
+}
+</script>
+
+</body>
+</html>
